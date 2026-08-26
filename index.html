@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>G-Code & STL Inspector 3D - Multi-fichiers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>G-Code & STL Inspector 3D</h1>
+    <p>Analysez vos fichiers 3D en local, sans envoyer de données sur un serveur.</p>
+
+    <div id="drop-zone">
+      <p>Glissez vos fichiers <strong>.gcode</strong> ou <strong>.stl</strong> ici (sélection multiple autorisée)</p>
+      <input type="file" id="file-input" accept=".gcode,.stl" multiple>
+    </div>
+
+    <!-- Réglage propre aux fichiers STL -->
+    <div id="stl-options" class="calculator hidden">
+      <h3>Options globales du remplissage STL</h3>
+      <label>Taux de remplissage (Infill) : <strong id="infill-val">20</strong>%
+        <input type="range" id="infill-range" min="5" max="100" value="20">
+      </label>
+    </div>
+
+    <div id="results" class="hidden">
+      <h2>Récapitulatif (<span id="file-count">0</span> fichier(s))</h2>
+      
+      <!-- Tableau de détail par fichier -->
+      <table id="file-table">
+        <thead>
+          <tr>
+            <th>Fichier</th>
+            <th>Type</th>
+            <th>Temp. Buse</th>
+            <th>Temp. Plateau</th>
+            <th>Poids estimé</th>
+            <th>Alertes / Info</th>
+          </tr>
+        </thead>
+        <tbody id="file-table-body"></tbody>
+      </table>
+
+      <div class="metrics">
+        <div class="card">
+          <h3>Poids Total Filament</h3>
+          <p id="total-weight">-</p>
+        </div>
+        <div class="card">
+          <h3>Coût Estimé Total</h3>
+          <p id="total-cost" class="total">-</p>
+        </div>
+      </div>
+
+      <div class="calculator">
+        <h3>Paramètres de coût</h3>
+        <label>Prix du kg de filament (€) :
+          <input type="number" id="spool-cost" value="20" step="0.5">
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
