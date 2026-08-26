@@ -203,4 +203,3 @@ function recalculateTotals() {
 }
 
 document.getElementById('spool-cost').addEventListener('input', recalculateTotals);
-import { Analytics } from "@vercel/analytics/next"
